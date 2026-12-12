@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\Admin\PerusahaanController;
 use App\Http\Controllers\Admin\InformasiProdiController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,17 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::resource('informasi-prodi', InformasiProdiController::class)
         ->parameters(['informasi-prodi' => 'informasiProdi'])
+        ->except('show');
+});
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+
+    Route::resource('informasi-prodi', InformasiProdiController::class)
+        ->parameters(['informasi-prodi' => 'informasiProdi'])
+        ->except('show');
+
+    Route::resource('perusahaan', PerusahaanController::class)
+        ->parameters(['perusahaan' => 'perusahaan'])
         ->except('show');
 });
 
