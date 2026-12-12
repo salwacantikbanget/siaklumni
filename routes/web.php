@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\Admin\InformasiProdiController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
@@ -14,8 +14,12 @@ Route::get('/dashboard', function (Request $request) {
 })->middleware('auth')->name('dashboard');
 
 // Halaman admin
-Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
-    Route::view('/dashboard', 'admin.dashboard');
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+
+    Route::resource('informasi-prodi', InformasiProdiController::class)
+        ->parameters(['informasi-prodi' => 'informasiProdi'])
+        ->except('show');
 });
 
 // Halaman kaprodi
