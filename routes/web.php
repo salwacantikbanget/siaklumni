@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\Admin\AlumniController;
 use App\Http\Controllers\Admin\PerusahaanController;
 use App\Http\Controllers\Admin\InformasiProdiController;
 use App\Http\Controllers\ProfileController;
@@ -33,6 +34,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
         ->parameters(['perusahaan' => 'perusahaan'])
         ->except('show');
 });
+
+    Route::resource('alumni', AlumniController::class)
+        ->parameters(['alumni' => 'alumni'])
+        ->except('show');
 
 // Halaman kaprodi
 Route::middleware(['auth', 'role:kaprodi'])->prefix('kaprodi')->group(function () {
