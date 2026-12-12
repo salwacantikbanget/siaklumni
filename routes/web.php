@@ -1,4 +1,6 @@
 <?php
+use App\Http\Controllers\Alumni\DashboardController as AlumniDashboardController;
+use App\Http\Controllers\Alumni\ProfilAlumniController;
 use App\Http\Controllers\Admin\AlumniController;
 use App\Http\Controllers\Admin\PerusahaanController;
 use App\Http\Controllers\Admin\InformasiProdiController;
@@ -45,8 +47,10 @@ Route::middleware(['auth', 'role:kaprodi'])->prefix('kaprodi')->group(function (
 });
 
 // Halaman alumni
-Route::middleware(['auth', 'role:alumni'])->prefix('alumni')->group(function () {
-    Route::view('/dashboard', 'alumni.dashboard');
+Route::middleware(['auth', 'role:alumni'])->prefix('alumni')->name('alumni.')->group(function () {
+    Route::get('/dashboard', [AlumniDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/profil', [ProfilAlumniController::class, 'edit'])->name('profil.edit');
+    Route::post('/profil', [ProfilAlumniController::class, 'simpan'])->name('profil.simpan');
 });
 
 Route::middleware('auth')->group(function () {
