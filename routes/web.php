@@ -45,6 +45,12 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
         ->parameters(['alumni' => 'alumni'])
         ->except('show');
 
+        Route::resource('alumni', AlumniController::class)
+        ->parameters(['alumni' => 'alumni'])
+        ->except('show');
+    Route::patch('alumni/{alumni}/verifikasi', [AlumniController::class, 'verifikasi'])
+        ->name('alumni.verifikasi');
+
     Route::resource('kuesioner', KuesionerController::class)
         ->parameters(['kuesioner' => 'kuesioner'])
         ->only(['index', 'create', 'store', 'destroy']);

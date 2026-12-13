@@ -10,12 +10,27 @@ use Illuminate\Validation\Rule;
 
 class AlumniController extends Controller
 {
-    // LIHAT
-    public function index()
+    // LIHAT (bisa difilter lewat ?status=pending dst.)
+    public function index(Request $request)
     {
-        $data = Alumni::with('user')->latest()->get();
+        $status = $request->query('status');
 
-        return view('admin.alumni.index', compact('data'));
+        $query = Alumni::with('user')->latest();
+
+        if (in_array($status, ['pending', 'disetujui', 'ditolak'])) {
+            $query->where('status_verifikasi', $status);
+        } else {
+            $status = null;
+        }
+
+        $data = $query->get();
+
+        // jumlah alumni per status, untuk angka di tab
+        $jumlah = Alumni::selectRaw('status_verifikasi, count(*) as total')
+            ->groupBy('status_verifikasi')
+            ->pluck('total', 'status_verifikasi');
+
+        return view('admin.alumni.index', compact('data', 'status', 'jumlah'));
     }
 
     // TAMBAH (form): hanya akun alumni yang belum punya data alumni
@@ -70,6 +85,18 @@ class AlumniController extends Controller
 
         return redirect()->route('admin.alumni.index')
             ->with('success', 'Data alumni berhasil diubah.');
+    }
+
+    // VERIFIKASI: setujui atau tolak langsung dari daftar
+    public function verifikasi(Request $request, Alumni $alumni)
+    {
+        $request->validate([
+            'status' => 'required|in:disetujui,ditolak',
+        ]);
+
+        $alumni->update(['status_verifikasi' => $request->status]);
+
+        return back()->with('success', "Data {$alumni->nama} berstatus {$request->status}.");
     }
 
     // HAPUS
