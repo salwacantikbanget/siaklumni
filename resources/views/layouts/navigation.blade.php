@@ -7,7 +7,7 @@
             ['Dashboard', route('admin.dashboard'), 'admin.dashboard'],
             ['Alumni', route('admin.alumni.index'), 'admin.alumni.*'],
             ['Perusahaan', route('admin.perusahaan.index'), 'admin.perusahaan.*'],
-                        ['Pekerjaan', route('admin.pekerjaan.index'), 'admin.pekerjaan.*'],
+             ['Pekerjaan', route('admin.pekerjaan.index'), 'admin.pekerjaan.*'],
             ['Donasi', route('admin.donasi.index'), 'admin.donasi.*'],
             ['Kuesioner', route('admin.kuesioner.index'), 'admin.kuesioner.*'],
             ['Informasi Prodi', route('admin.informasi-prodi.index'), 'admin.informasi-prodi.*'],
@@ -31,14 +31,14 @@
 @endphp
 
 <nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex">
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}" class="text-xl font-bold text-indigo-600">SIAKLUMNI</a>
                 </div>
 
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                <div class="hidden space-x-5 x1:-my-px x1:ms-10 x1:flex">
                     @foreach ($menu as [$label, $url, $pola])
                         <x-nav-link :href="$url" :active="request()->routeIs($pola)">
                             {{ $label }}
@@ -47,7 +47,7 @@
                 </div>
             </div>
 
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
+            <div class="hidden x1:flex x1:items-center x1:ms-6">
                 <span class="me-3 px-2 py-1 text-xs bg-indigo-100 text-indigo-700 rounded">{{ $labelPeran }}</span>
 
                 <x-dropdown align="right" width="48">
@@ -76,7 +76,7 @@
                 </x-dropdown>
             </div>
 
-            <div class="-me-2 flex items-center sm:hidden">
+            <div class="-me-2 flex items-center x1:hidden">
                 <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none transition">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -87,7 +87,7 @@
         </div>
     </div>
 
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
+    <div :class="{'block': open, 'hidden': ! open}" class="hidden x1:hidden">
         <div class="pt-2 pb-3 space-y-1">
             @foreach ($menu as [$label, $url, $pola])
                 <x-responsive-nav-link :href="$url" :active="request()->routeIs($pola)">

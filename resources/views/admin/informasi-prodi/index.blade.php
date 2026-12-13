@@ -12,6 +12,7 @@
             </div>
         @endif
 
+    <div class="overflow-x-auto">
         <table class="w-full bg-white shadow rounded text-left">
             <thead class="bg-gray-100">
                 <tr>
@@ -25,7 +26,8 @@
                     <tr class="border-t">
                         <td class="p-3">{{ $item->judul }}</td>
                         <td class="p-3">{{ ucfirst($item->jenis) }}</td>
-                        <td class="p-3 flex gap-2">
+                       <td class="p-3">
+                         <div class="flex gap-2">
                             <a href="{{ route('admin.informasi-prodi.edit', $item) }}"
                                class="px-3 py-1 bg-yellow-400 rounded">Ubah</a>
                             <form method="POST"
@@ -35,6 +37,7 @@
                                 @method('DELETE')
                                 <button class="px-3 py-1 bg-red-500 text-white rounded">Hapus</button>
                             </form>
+                            </div>
                         </td>
                     </tr>
                 @empty
@@ -44,5 +47,6 @@
                 @endforelse
             </tbody>
         </table>
+        </div>
     </div>
 </x-app-layout>

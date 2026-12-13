@@ -29,7 +29,7 @@
     </header>
 
     <main class="max-w-5xl mx-auto px-6 py-8">
-        <div class="grid grid-cols-3 gap-4 mb-8 text-center">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-center">
             <div class="p-4 bg-white shadow rounded">
                 <p class="text-2xl font-bold">{{ $totalAlumni }}</p>
                 <p class="text-sm text-gray-500">Alumni terdata</p>
