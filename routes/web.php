@@ -1,13 +1,14 @@
-<?php
+=<?php
 
-use App\Http\Controllers\Admin\KuesionerController;
 use App\Http\Controllers\Admin\AlumniController;
 use App\Http\Controllers\Admin\InformasiProdiController;
+use App\Http\Controllers\Admin\KuesionerController;
 use App\Http\Controllers\Admin\PerusahaanController;
 use App\Http\Controllers\Alumni\DashboardController as AlumniDashboardController;
 use App\Http\Controllers\Alumni\DonasiController;
 use App\Http\Controllers\Alumni\PekerjaanController;
 use App\Http\Controllers\Alumni\ProfilAlumniController;
+use App\Http\Controllers\KuesionerPublikController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,13 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Kuesioner untuk perusahaan (publik, tanpa login, diakses lewat token)
+Route::get('/kuesioner/{token}', [KuesionerPublikController::class, 'tampil'])
+    ->name('kuesioner.publik');
+Route::post('/kuesioner/{token}', [KuesionerPublikController::class, 'kirim'])
+    ->middleware('throttle:20,1')
+    ->name('kuesioner.publik.kirim');
 
 // Setelah login, arahkan ke dashboard sesuai peran
 Route::get('/dashboard', function (Request $request) {
