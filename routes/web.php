@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\Admin\AlumniController;
@@ -34,7 +35,7 @@ Route::get('/dashboard', function (Request $request) {
 
 // Halaman admin
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('informasi-prodi', InformasiProdiController::class)
         ->parameters(['informasi-prodi' => 'informasiProdi'])
