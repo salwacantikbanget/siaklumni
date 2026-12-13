@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\Admin\AlumniController;
 use App\Http\Controllers\Admin\InformasiProdiController;
 use App\Http\Controllers\Admin\KuesionerController;
@@ -14,9 +14,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [BerandaController::class, 'index'])->name('beranda');
 
 // Kuesioner untuk perusahaan (publik, tanpa login, diakses lewat token)
 Route::get('/kuesioner/{token}', [KuesionerPublikController::class, 'tampil'])
