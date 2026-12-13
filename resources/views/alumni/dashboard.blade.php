@@ -53,13 +53,14 @@
                     <p class="mb-3 text-sm text-red-700">Data kamu ditolak. Periksa kembali lalu simpan ulang.</p>
                 @endif
 
-            <div class="flex gap-2">
-    <a href="{{ route('alumni.profil.edit') }}"
-       class="inline-block px-4 py-2 bg-yellow-400 rounded">Ubah Data Diri</a>
-    <a href="{{ route('alumni.pekerjaan.index') }}"
-       class="inline-block px-4 py-2 bg-indigo-600 text-white rounded">Riwayat Pekerjaan</a>
-</div>
-            </div>
+                           <div class="flex flex-wrap gap-2">
+                    <a href="{{ route('alumni.profil.edit') }}"
+                       class="inline-block px-4 py-2 bg-yellow-400 rounded">Ubah Data Diri</a>
+                    <a href="{{ route('alumni.pekerjaan.index') }}"
+                       class="inline-block px-4 py-2 bg-indigo-600 text-white rounded">Riwayat Pekerjaan</a>
+                    <a href="{{ route('alumni.donasi.index') }}"
+                       class="inline-block px-4 py-2 bg-indigo-600 text-white rounded">Donasi</a>
+                </div>
         @endif
     </div>
 </x-app-layout>
