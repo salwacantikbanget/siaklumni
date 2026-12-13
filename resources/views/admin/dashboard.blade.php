@@ -74,7 +74,11 @@
                class="px-4 py-2 bg-indigo-600 text-white rounded">Kelola Informasi Prodi</a>
             <a href="{{ route('admin.akun.index') }}"
                class="px-4 py-2 bg-indigo-600 text-white rounded">Kelola Akun Pengguna</a>
-                        <a href="{{ route('kaprodi.dashboard') }}"
+           <a href="{{ route('admin.pekerjaan.index') }}"
+               class="px-4 py-2 bg-gray-700 text-white rounded">Lihat Data Pekerjaan</a>
+            <a href="{{ route('admin.donasi.index') }}"
+               class="px-4 py-2 bg-gray-700 text-white rounded">Lihat Data Donasi</a>
+            <a href="{{ route('kaprodi.dashboard') }}"
                class="px-4 py-2 bg-green-600 text-white rounded">Rekap Akreditasi</a>
         </div>
     </div>

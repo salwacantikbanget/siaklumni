@@ -1,4 +1,7 @@
 <?php
+
+use App\Http\Controllers\Admin\DataPekerjaanController;
+use App\Http\Controllers\Admin\DataDonasiController;
 use App\Http\Controllers\Kaprodi\HasilKuesionerController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController;
@@ -28,6 +31,8 @@ Route::post('/kuesioner/{token}', [KuesionerPublikController::class, 'kirim'])
  Route::resource('akun', UserController::class)
         ->parameters(['akun' => 'user'])
         ->except('show');
+ Route::get('data-pekerjaan', [DataPekerjaanController::class, 'index'])->name('pekerjaan.index');
+ Route::get('data-donasi', [DataDonasiController::class, 'index'])->name('donasi.index');
 
 // Setelah login, arahkan ke dashboard sesuai peran
 Route::get('/dashboard', function (Request $request) {

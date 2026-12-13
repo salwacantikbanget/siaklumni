@@ -7,10 +7,12 @@
             ['Dashboard', route('admin.dashboard'), 'admin.dashboard'],
             ['Alumni', route('admin.alumni.index'), 'admin.alumni.*'],
             ['Perusahaan', route('admin.perusahaan.index'), 'admin.perusahaan.*'],
+                        ['Pekerjaan', route('admin.pekerjaan.index'), 'admin.pekerjaan.*'],
+            ['Donasi', route('admin.donasi.index'), 'admin.donasi.*'],
             ['Kuesioner', route('admin.kuesioner.index'), 'admin.kuesioner.*'],
             ['Informasi Prodi', route('admin.informasi-prodi.index'), 'admin.informasi-prodi.*'],
             ['Akun', route('admin.akun.index'), 'admin.akun.*'],
-                        ['Rekap', route('kaprodi.dashboard'), 'kaprodi.dashboard'],
+            ['Rekap', route('kaprodi.dashboard'), 'kaprodi.dashboard'],
             ['Hasil Kuesioner', route('kaprodi.hasil-kuesioner'), 'kaprodi.hasil-kuesioner'],
 
         ],
