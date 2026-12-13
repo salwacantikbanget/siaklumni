@@ -9,6 +9,12 @@
     <label class="block mb-1 font-medium">Alamat</label>
     <textarea name="alamat" rows="3" class="w-full border-gray-300 rounded">{{ old('alamat', $item?->alamat) }}</textarea>
     @error('alamat') <p class="text-red-600 text-sm">{{ $message }}</p> @enderror
+    @include('partials.wilayah', [
+    'namaProvinsi' => 'provinsi',
+    'namaKota'     => 'kota',
+    'provinsi'     => old('provinsi', $item?->provinsi),
+    'kota'         => old('kota', $item?->kota),
+])
 </div>
 
 <div class="mb-4">

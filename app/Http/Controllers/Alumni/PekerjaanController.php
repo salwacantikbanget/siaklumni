@@ -52,6 +52,8 @@ class PekerjaanController extends Controller
             'masa_tunggu'         => $data['masa_tunggu'] ?? null,
             'kesesuaian_bidang'   => $data['kesesuaian_bidang'],
             'rentang_penghasilan' => $data['rentang_penghasilan'],
+            'perusahaan_provinsi' => 'nullable|string|max:100',
+            'perusahaan_kota'     => 'nullable|string|max:100',
         ]);
 
         return redirect()->route('alumni.pekerjaan.index')
@@ -129,6 +131,8 @@ class PekerjaanController extends Controller
             'alamat'          => $data['perusahaan_alamat'] ?? null,
             'nama_pimpinan'   => $data['perusahaan_pimpinan'],
             'kontak_pimpinan' => $data['perusahaan_kontak'],
+            'provinsi' => $data['perusahaan_provinsi'] ?? null,
+            'kota'     => $data['perusahaan_kota'] ?? null,
         ])->id;
     }
 

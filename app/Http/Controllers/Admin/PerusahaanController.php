@@ -30,6 +30,8 @@ class PerusahaanController extends Controller
             'alamat'          => 'nullable|string',
             'nama_pimpinan'   => 'required|string|max:255',
             'kontak_pimpinan' => 'required|string|max:255',
+            'provinsi' => 'nullable|string|max:100',
+            'kota'     => 'nullable|string|max:100',           
         ]);
 
         Perusahaan::create($data);
@@ -52,6 +54,8 @@ class PerusahaanController extends Controller
             'alamat'          => 'nullable|string',
             'nama_pimpinan'   => 'required|string|max:255',
             'kontak_pimpinan' => 'required|string|max:255',
+            'provinsi' => 'nullable|string|max:100',
+            'kota'     => 'nullable|string|max:100',
         ]);
 
         $perusahaan->update($data);

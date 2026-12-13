@@ -19,6 +19,7 @@
                     <th class="p-3">Nama Perusahaan</th>
                     <th class="p-3">Pimpinan</th>
                     <th class="p-3">Kontak</th>
+                    <th class="p-3">Lokasi</th>
                     <th class="p-3">Aksi</th>
                 </tr>
             </thead>
@@ -28,6 +29,7 @@
                         <td class="p-3">{{ $item->nama }}</td>
                         <td class="p-3">{{ $item->nama_pimpinan }}</td>
                         <td class="p-3">{{ $item->kontak_pimpinan }}</td>
+                        <td class="p-3">{{ collect([$item->kota, $item->provinsi])->filter()->implode(', ') ?: '-' }}</td>
                         <td class="p-3 flex gap-2">
                             <a href="{{ route('admin.perusahaan.edit', $item) }}"
                                class="px-3 py-1 bg-yellow-400 rounded">Ubah</a>

@@ -27,6 +27,12 @@
         <label class="block mb-1 text-sm">Alamat</label>
         <textarea name="perusahaan_alamat" rows="2"
                   class="w-full border-gray-300 rounded">{{ old('perusahaan_alamat') }}</textarea>
+    @include('partials.wilayah', [
+        'namaProvinsi' => 'perusahaan_provinsi',
+        'namaKota'     => 'perusahaan_kota',
+        'provinsi'     => old('perusahaan_provinsi'),
+        'kota'         => old('perusahaan_kota'),
+    ])
     </div>
 
     <div class="mb-3">
