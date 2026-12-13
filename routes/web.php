@@ -1,4 +1,4 @@
-=<?php
+<?php
 
 use App\Http\Controllers\Admin\AlumniController;
 use App\Http\Controllers\Admin\InformasiProdiController;
@@ -8,6 +8,7 @@ use App\Http\Controllers\Alumni\DashboardController as AlumniDashboardController
 use App\Http\Controllers\Alumni\DonasiController;
 use App\Http\Controllers\Alumni\PekerjaanController;
 use App\Http\Controllers\Alumni\ProfilAlumniController;
+use App\Http\Controllers\Kaprodi\DashboardController as KaprodiDashboardController;
 use App\Http\Controllers\KuesionerPublikController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
@@ -44,10 +45,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('alumni', AlumniController::class)
         ->parameters(['alumni' => 'alumni'])
         ->except('show');
-
-        Route::resource('alumni', AlumniController::class)
-        ->parameters(['alumni' => 'alumni'])
-        ->except('show');
     Route::patch('alumni/{alumni}/verifikasi', [AlumniController::class, 'verifikasi'])
         ->name('alumni.verifikasi');
 
@@ -59,8 +56,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 });
 
 // Halaman kaprodi
-Route::middleware(['auth', 'role:kaprodi'])->prefix('kaprodi')->group(function () {
-    Route::view('/dashboard', 'kaprodi.dashboard');
+Route::middleware(['auth', 'role:kaprodi'])->prefix('kaprodi')->name('kaprodi.')->group(function () {
+    Route::get('/dashboard', [KaprodiDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/rekap/unduh', [KaprodiDashboardController::class, 'unduh'])->name('rekap.unduh');
 });
 
 // Halaman alumni
