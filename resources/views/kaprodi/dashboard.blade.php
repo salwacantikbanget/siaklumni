@@ -6,10 +6,13 @@
                 <p class="text-sm text-gray-600">
                     Rekap alumni yang sudah diverifikasi admin, sebagai bahan akreditasi.
                 </p>
+
+                            <div class="flex flex-wrap gap-2">
+                <a href="{{ route('kaprodi.hasil-kuesioner') }}"
+                   class="px-4 py-2 bg-indigo-600 text-white rounded">Lihat Hasil Kuesioner</a>
+                <a href="{{ route('kaprodi.rekap.unduh') }}"
+                   class="px-4 py-2 bg-green-600 text-white rounded">Unduh Rekap (CSV)</a>
             </div>
-            <a href="{{ route('kaprodi.rekap.unduh') }}"
-               class="px-4 py-2 bg-green-600 text-white rounded">Unduh Rekap (CSV)</a>
-        </div>
 
         {{-- kartu ringkasan --}}
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">

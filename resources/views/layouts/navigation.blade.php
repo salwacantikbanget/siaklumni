@@ -10,11 +10,13 @@
             ['Kuesioner', route('admin.kuesioner.index'), 'admin.kuesioner.*'],
             ['Informasi Prodi', route('admin.informasi-prodi.index'), 'admin.informasi-prodi.*'],
             ['Akun', route('admin.akun.index'), 'admin.akun.*'],
-                        ['Rekap', route('kaprodi.dashboard'), 'kaprodi.*'],
+                        ['Rekap', route('kaprodi.dashboard'), 'kaprodi.dashboard'],
+            ['Hasil Kuesioner', route('kaprodi.hasil-kuesioner'), 'kaprodi.hasil-kuesioner'],
 
         ],
         'kaprodi' => [
             ['Dashboard', route('kaprodi.dashboard'), 'kaprodi.dashboard'],
+            ['Hasil Kuesioner', route('kaprodi.hasil-kuesioner'), 'kaprodi.hasil-kuesioner'],
         ],
         default => [
             ['Dashboard', route('alumni.dashboard'), 'alumni.dashboard'],

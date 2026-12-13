@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\Kaprodi\HasilKuesionerController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\BerandaController;
@@ -62,6 +63,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 Route::middleware(['auth', 'role:kaprodi,admin'])->prefix('kaprodi')->name('kaprodi.')->group(function () {
     Route::get('/dashboard', [KaprodiDashboardController::class, 'index'])->name('dashboard');
     Route::get('/rekap/unduh', [KaprodiDashboardController::class, 'unduh'])->name('rekap.unduh');
+        Route::get('/hasil-kuesioner', [HasilKuesionerController::class, 'index'])->name('hasil-kuesioner');
 });
 
 // Halaman alumni
