@@ -11,6 +11,13 @@ class JawabanKuesioner extends Model
 {
     protected $table = 'jawaban_kuesioner';
 
+    protected function casts(): array
+{
+    return [
+        'dikirim_pada' => 'datetime',
+    ];
+}
+
     public function kuesioner(): BelongsTo
     {
         return $this->belongsTo(Kuesioner::class);

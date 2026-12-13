@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\KuesionerController;
 use App\Http\Controllers\Admin\AlumniController;
 use App\Http\Controllers\Admin\InformasiProdiController;
 use App\Http\Controllers\Admin\PerusahaanController;
@@ -35,6 +36,12 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('alumni', AlumniController::class)
         ->parameters(['alumni' => 'alumni'])
         ->except('show');
+
+    Route::resource('kuesioner', KuesionerController::class)
+        ->parameters(['kuesioner' => 'kuesioner'])
+        ->only(['index', 'create', 'store', 'destroy']);
+    Route::patch('kuesioner/{kuesioner}/kirim', [KuesionerController::class, 'tandaiTerkirim'])
+        ->name('kuesioner.kirim');
 });
 
 // Halaman kaprodi
