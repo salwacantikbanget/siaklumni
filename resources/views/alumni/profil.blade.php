@@ -4,6 +4,9 @@
         <p class="text-sm text-gray-600 mb-4">
             Setiap kali disimpan, data akan diperiksa ulang oleh admin prodi.
         </p>
+        @if (session('error'))
+    <div class="mb-4 p-3 bg-red-100 text-red-800 rounded">{{ session('error') }}</div>
+@endif
 
         <form method="POST" action="{{ route('alumni.profil.simpan') }}">
             @csrf

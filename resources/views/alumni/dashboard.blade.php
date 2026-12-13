@@ -53,8 +53,12 @@
                     <p class="mb-3 text-sm text-red-700">Data kamu ditolak. Periksa kembali lalu simpan ulang.</p>
                 @endif
 
-                <a href="{{ route('alumni.profil.edit') }}"
-                   class="inline-block px-4 py-2 bg-yellow-400 rounded">Ubah Data Diri</a>
+            <div class="flex gap-2">
+    <a href="{{ route('alumni.profil.edit') }}"
+       class="inline-block px-4 py-2 bg-yellow-400 rounded">Ubah Data Diri</a>
+    <a href="{{ route('alumni.pekerjaan.index') }}"
+       class="inline-block px-4 py-2 bg-indigo-600 text-white rounded">Riwayat Pekerjaan</a>
+</div>
             </div>
         @endif
     </div>
