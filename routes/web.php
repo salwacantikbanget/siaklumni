@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\Admin\AlumniController;
 use App\Http\Controllers\Admin\InformasiProdiController;
@@ -22,6 +23,9 @@ Route::get('/kuesioner/{token}', [KuesionerPublikController::class, 'tampil'])
 Route::post('/kuesioner/{token}', [KuesionerPublikController::class, 'kirim'])
     ->middleware('throttle:20,1')
     ->name('kuesioner.publik.kirim');
+ Route::resource('akun', UserController::class)
+        ->parameters(['akun' => 'user'])
+        ->except('show');
 
 // Setelah login, arahkan ke dashboard sesuai peran
 Route::get('/dashboard', function (Request $request) {

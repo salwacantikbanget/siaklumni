@@ -10,6 +10,8 @@
             <a href="{{ route('admin.kuesioner.index') }}"
                class="px-4 py-2 bg-indigo-600 text-white rounded">Kelola Kuesioner</a>
             <a href="{{ route('admin.informasi-prodi.index') }}"
+                        <a href="{{ route('admin.akun.index') }}"
+               class="px-4 py-2 bg-indigo-600 text-white rounded">Kelola Akun Pengguna</a>
                class="px-4 py-2 bg-indigo-600 text-white rounded">Kelola Informasi Prodi</a>
         </div>
     </div>
