@@ -9,7 +9,9 @@
             ['Perusahaan', route('admin.perusahaan.index'), 'admin.perusahaan.*'],
             ['Kuesioner', route('admin.kuesioner.index'), 'admin.kuesioner.*'],
             ['Informasi Prodi', route('admin.informasi-prodi.index'), 'admin.informasi-prodi.*'],
-                        ['Akun', route('admin.akun.index'), 'admin.akun.*'],
+            ['Akun', route('admin.akun.index'), 'admin.akun.*'],
+                        ['Rekap', route('kaprodi.dashboard'), 'kaprodi.*'],
+
         ],
         'kaprodi' => [
             ['Dashboard', route('kaprodi.dashboard'), 'kaprodi.dashboard'],

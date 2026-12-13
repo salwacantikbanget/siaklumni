@@ -59,7 +59,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 });
 
 // Halaman kaprodi
-Route::middleware(['auth', 'role:kaprodi'])->prefix('kaprodi')->name('kaprodi.')->group(function () {
+Route::middleware(['auth', 'role:kaprodi,admin'])->prefix('kaprodi')->name('kaprodi.')->group(function () {
     Route::get('/dashboard', [KaprodiDashboardController::class, 'index'])->name('dashboard');
     Route::get('/rekap/unduh', [KaprodiDashboardController::class, 'unduh'])->name('rekap.unduh');
 });

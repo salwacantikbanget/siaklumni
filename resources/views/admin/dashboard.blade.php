@@ -74,6 +74,8 @@
                class="px-4 py-2 bg-indigo-600 text-white rounded">Kelola Informasi Prodi</a>
             <a href="{{ route('admin.akun.index') }}"
                class="px-4 py-2 bg-indigo-600 text-white rounded">Kelola Akun Pengguna</a>
+                        <a href="{{ route('kaprodi.dashboard') }}"
+               class="px-4 py-2 bg-green-600 text-white rounded">Rekap Akreditasi</a>
         </div>
     </div>
 </x-app-layout>
